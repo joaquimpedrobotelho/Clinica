@@ -1,0 +1,109 @@
+{
+  "project_name": "Luanda Medical Clinic Lite",
+  "design_philosophy": {
+    "core_concept": "Digital Triage - Speed is Care",
+    "description": "A hyper-optimized, mobile-first medical interface designed for low-bandwidth environments (3G). It replaces heavy aesthetics with 'Swiss Medical' precision—clean typography, high contrast, and zero-latency interactions.",
+    "emotional_tone": "Trustworthy, Accessible, Local, Professional",
+    "theme_strategy": "Light Mode Only (for clinical sterility and daylight readability)",
+    "performance_budget": "Under 150KB initial load. Zero layout shifts."
+  },
+  "typography": {
+    "font_family_headings": "Manrope, sans-serif",
+    "font_family_body": "Inter, sans-serif",
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight leading-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-xl font-semibold text-primary",
+      "body": "text-base leading-relaxed text-slate-700",
+      "caption": "text-sm text-slate-500 uppercase tracking-wider"
+    },
+    "pairing_rules": "Headings in Manrope (Human/Modern) for warmth. Body in Inter (Neutral) for pure legibility on low-res screens."
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0369A1",
+        "foreground": "#FFFFFF",
+        "description": "Ocean Blue - Trust and calmness. Used for primary actions and headings."
+      },
+      "secondary": {
+        "DEFAULT": "#F0F9FF",
+        "foreground": "#0369A1",
+        "description": "Pale Sky - Used for background highlights and secondary buttons."
+      },
+      "accent": {
+        "DEFAULT": "#0F766E",
+        "foreground": "#FFFFFF",
+        "description": "Deep Teal - Used for medical success states and health indicators."
+      },
+      "whatsapp": {
+        "DEFAULT": "#25D366",
+        "foreground": "#FFFFFF",
+        "description": "Brand Green - Exclusively for WhatsApp interactions."
+      },
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text_main": "#0F172A",
+      "text_muted": "#64748B",
+      "border": "#E2E8F0"
+    },
+    "gradients": "NONE. Flat colors only for maximum rendering performance."
+  },
+  "layout_system": {
+    "spacing_scale": {
+      "section_gap": "py-12 md:py-20",
+      "element_gap": "gap-4 md:gap-8",
+      "container_padding": "px-4 md:px-6"
+    },
+    "grid_strategy": "Mobile: Single column stack. Desktop: Simple 2-col or 3-col grids. No complex masonry.",
+    "container_width": "max-w-6xl mx-auto"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-6 rounded-lg font-medium shadow-sm transition-transform active:scale-95",
+      "whatsapp": "bg-[#25D366] text-white hover:bg-[#25D366]/90 h-14 px-8 rounded-full font-bold shadow-lg flex items-center gap-2 transition-transform active:scale-95",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/80 h-12 px-6 rounded-lg font-medium"
+    },
+    "cards": {
+      "style": "bg-white border border-slate-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow",
+      "usage": "Service details, Doctor profiles, Testimonials"
+    },
+    "inputs": {
+      "style": "h-12 border-slate-300 focus:border-primary focus:ring-1 focus:ring-primary rounded-lg bg-white"
+    }
+  },
+  "assets": {
+    "image_strategy": "Lazy loaded, WebP format. Images must have alt text. Use 'aspect-video' or 'aspect-square' containers to prevent layout shift.",
+    "icon_library": "lucide-react",
+    "logo_placeholder": "Text-based logo: 'Clínica [Name]' in Manrope Bold",
+    "image_urls": {
+      "hero_bg": "https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&fit=crop&w=800&q=80",
+      "doctor_woman": "https://images.unsplash.com/photo-1678695972687-033fa0bdbac9?auto=format&fit=crop&w=400&q=80",
+      "doctor_man": "https://images.unsplash.com/photo-1666887360369-1901f341fdad?auto=format&fit=crop&w=400&q=80",
+      "consultation": "https://images.unsplash.com/photo-1758654860101-d9d3ae39e191?auto=format&fit=crop&w=800&q=80",
+      "family": "https://images.unsplash.com/photo-1745335095247-33a412a6c017?auto=format&fit=crop&w=800&q=80",
+      "clinic_interior": "https://images.unsplash.com/photo-1764727291644-5dcb0b1a0375?auto=format&fit=crop&w=800&q=80"
+    }
+  },
+  "motion": {
+    "library": "tailwindcss-animate (CSS only)",
+    "strategy": "Minimal. Fade-in on scroll for main sections. Active states for buttons. No heavy JS animations.",
+    "classes": {
+      "fade_in": "animate-in fade-in duration-700",
+      "slide_up": "animate-in fade-in slide-in-from-bottom-4 duration-700"
+    }
+  },
+  "accessibility": {
+    "standard": "WCAG AA",
+    "contrast_check": "Ensure text-slate-500 is only used on white backgrounds. Use text-slate-700 for main content.",
+    "tap_targets": "Minimum 44px for all mobile touch targets."
+  },
+  "universal_guidelines": [
+    "Use 'className' for all styling.",
+    "Do not use generic 'div' soup. Use semantic HTML: <section>, <article>, <main>, <header>, <footer>.",
+    "Mobile menu must be a full-screen overlay for easy touch access.",
+    "Forms must use 'react-hook-form' and 'zod' (if available) or standard controlled inputs for simplicity.",
+    "All text must be in Portuguese.",
+    "WhatsApp button must be fixed on bottom-right z-50."
+  ]
+}
